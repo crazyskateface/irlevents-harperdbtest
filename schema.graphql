@@ -1,0 +1,107 @@
+type Event @table @export {
+  id: ID @primaryKey
+  created_at: String
+  updated_at: String
+  archived: Boolean
+  name: String @indexed
+  category: ID @indexed
+  host: String
+  description: String
+  location: ID @indexed
+  start_time: String
+  end_time: String
+  reg_start_time: String
+  reg_end_time: String
+  launch_time: String
+  price: Float
+  metadata: String
+}
+
+type User @table @export {
+  id: ID @primaryKey
+  created_at: String
+  updated_at: String
+  archived: Boolean
+  name: String @indexed
+  email: String @indexed
+  phone_number: String
+  profile_icon: String
+}
+
+type Location @table @export {
+  id: ID @primaryKey
+  created_at: String
+  updated_at: String
+  archived: Boolean
+  name: String @indexed
+  description: String
+  address: String
+  coordinates: String
+  capacity: Int
+}
+
+type Host @table @export {
+  id: ID @primaryKey
+  created_at: String
+  updated_at: String
+  archived: Boolean
+  name: String @indexed
+  description: String
+  contact: ID @indexed
+}
+
+type Category @table @export {
+  id: ID @primaryKey
+  created_at: String
+  updated_at: String
+  archived: Boolean
+  name: String @indexed
+  description: String
+}
+
+type Bookmark @table @export {
+  id: ID @primaryKey
+  created_at: String
+  updated_at: String
+  event: ID @indexed
+  user: ID @indexed
+}
+
+type Tag @table @export {
+  id: ID @primaryKey
+  created_at: String
+  updated_at: String
+  archived: Boolean
+  name: String @indexed
+  slug: String @indexed
+  description: String
+}
+
+type EventTag @table @export {
+  id: ID @primaryKey
+  created_at: String
+  updated_at: String
+  event: ID @indexed
+  tag: ID @indexed
+}
+
+type UserTagAffinity @table @export {
+  id: ID @primaryKey
+  created_at: String
+  updated_at: String
+  user: ID @indexed
+  tag: ID @indexed
+  score: Float @indexed
+  confidence: Float
+  source: String
+}
+
+type UserEventHide @table @export {
+  id: ID @primaryKey
+  created_at: String
+  updated_at: String
+  user: ID @indexed
+  event: ID @indexed
+  reason: String
+}
+
